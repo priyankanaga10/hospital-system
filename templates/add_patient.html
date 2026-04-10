@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="card" style="max-width:500px; margin:auto; padding:30px; background:#f1f6f9; border-radius:10px; box-shadow:0px 5px 15px rgba(0,0,0,0.2);">
+
+    <h2 style="text-align:center; color:#2c3e50; margin-bottom:20px;">Register Patient</h2>
+
+    <form method="POST" style="display:flex; flex-direction:column; gap:15px;">
+
+        <label style="font-weight:bold;">Patient Name</label>
+        <input type="text" name="name" placeholder="Enter Patient Name" required style="padding:10px; border-radius:5px; border:1px solid #ccc;">
+        <input type="email" name="email"placeholder="enter email" required>
+        <label style="font-weight:bold;">Phone Number</label>
+        <input type="text" name="phone" placeholder="Enter Phone Number" required style="padding:10px; border-radius:5px; border:1px solid #ccc;">
+
+        <label style="font-weight:bold;">Select Doctor</label>
+        <select name="doctor_id" required style="padding:10px; border-radius:5px; border:1px solid #ccc;">
+            <option value="" disabled selected>Select a Doctor</option>
+            {% for doctor in doctors %}
+            <option value="{{ doctor['id'] }}">
+                Dr. {{ doctor['name'] }} ({{ doctor['specialization'] }})
+            </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" style="padding:12px; border:none; border-radius:5px; background:#3498db; color:white; font-weight:bold; cursor:pointer; transition:0.3s;">
+            Register Patient
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

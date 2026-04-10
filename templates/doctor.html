@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="card">
+
+<h2>Doctor Queue Control</h2>
+
+<p>Current Token: {{ current_token }}</p>
+
+<form method="POST">
+    <button type="submit">Next Patient</button>
+</form>
+
+</div>
+
+{% endblock %}

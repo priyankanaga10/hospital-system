@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Hospital Queue Display</title>
+
+<style>
+
+body{
+font-family: Arial;
+text-align:center;
+background:#0f172a;
+color:white;
+}
+
+.box{
+margin-top:100px;
+}
+
+.token{
+font-size:80px;
+color:#22c55e;
+}
+
+.next{
+font-size:50px;
+color:#facc15;
+}
+
+</style>
+
+<script>
+
+setInterval(function(){
+location.reload();
+},5000);
+
+</script>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>Hospital Queue System</h1>
+
+<h2>Current Token</h2>
+<div class="token">{{current_token}}</div>
+
+<h2>Next Patient</h2>
+<div class="next">
+{% if next_patient %}
+Token {{next_patient["token_number"]}} - {{next_patient["name"]}}
+{% else %}
+No Patients Waiting
+{% endif %}
+</div>
+
+</div>
+
+</body>
+</html>

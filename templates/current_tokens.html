@@ -1,0 +1,29 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="card">
+
+<h2>Current Tokens</h2>
+
+<table border="1">
+
+<tr>
+<th>Doctor</th>
+<th>Current Token</th>
+</tr>
+
+{% for row in data %}
+
+<tr>
+<td>{{ row['doctor_name'] }}</td>
+<td>{{ row['current_token'] }}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="card">
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Track Token</title>
+
+<meta http-equiv="refresh" content="5">
+
+</head>
+
+<body>
+
+<h1>Hospital Queue Tracking</h1>
+
+<h2>Patient: {{ patient.name }}</h2>
+
+<h2>Doctor: {{ doctor_name }}</h2>
+
+<h2>Your Token: {{ your_token }}</h2>
+
+<h2>Current Token: {{ current_token }}</h2>
+
+{% if your_token > current_token %}
+
+<h3>Status: Waiting</h3>
+<p>Patients Ahead: {{ patients_ahead }}</p>
+
+{% elif your_token == current_token %}
+
+<h3 style="color:red;">It's Your Turn! Please go to the doctor.</h3>
+
+{% else %}
+
+<h3>Token Completed</h3>
+
+{% endif %}
+
+</body>
+</html>
+
+
+{% endblock %}

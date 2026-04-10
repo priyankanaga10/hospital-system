@@ -1,0 +1,66 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h2 class="page-title">Hospital Dashboard</h2>
+
+<div class="row">
+
+<div class="col-md-3 mb-4">
+<div class="card text-center p-4 bg-primary text-white">
+<h5>Total Doctors</h5>
+<h2>{{ doctor_count }}</h2>
+<i class="fa-solid fa-user-doctor fa-2x"></i>
+</div>
+</div>
+
+<div class="col-md-3 mb-4">
+<div class="card text-center p-4 bg-success text-white">
+<h5>Total Patients</h5>
+<h2>{{ patient_count }}</h2>
+<i class="fa-solid fa-users fa-2x"></i>
+</div>
+</div>
+
+<div class="col-md-3 mb-4">
+<div class="card text-center p-4 bg-warning text-dark">
+<h5>Current Token</h5>
+<h2>{{ current_token }}</h2>
+<i class="fa-solid fa-ticket fa-2x"></i>
+</div>
+</div>
+
+<div class="col-md-3 mb-4">
+<div class="card text-center p-4 bg-info text-white">
+<h5>Waiting Patients</h5>
+<h2>{{ waiting }}</h2>
+<i class="fa-solid fa-clock fa-2x"></i>
+</div>
+</div>
+
+</div>
+
+<div class="row mt-4">
+
+<div class="col-md-6">
+<div class="card p-4">
+<h4>Quick Actions</h4>
+<a class="btn btn-primary mt-2" href="/add_patient">Register Patient</a>
+<a class="btn btn-success mt-2" href="/add_doctor">Add Doctor</a>
+<a class="btn btn-info mt-2" href="/view_patients">View Patients</a>
+<a class="btn btn-warning mt-2" href="/view_doctors">View Doctors</a>
+<a class="btn btn-dark mt-2" href="/current_tokens">View Tokens</a>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="card p-4">
+<h4>System Status</h4>
+<p>Hospital Queue System running successfully.</p>
+<p>Doctors and patients can manage queue efficiently.</p>
+</div>
+</div>
+
+</div>
+
+{% endblock %}

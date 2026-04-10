@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="card">
+
+<h2>Patient List</h2>
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Doctor</th>
+        <th>Token</th>
+        <th>Status</th>
+        <th>Estimated Waiting (mins)</th>
+        <th>Action</th>
+    </tr>
+
+    {% for patient in patients %}
+    <tr>
+        <td>{{ patient['name'] }}</td>
+        <td>{{ patient['doctor_name'] }}</td>
+        <td>{{ patient['token_number'] }}</td>
+        <td>{{ patient['status'] }}</td>
+
+        <td>
+            {{ patient['waiting_time'] if patient['waiting_time'] else 0 }}
+        </td>
+
+        <td>
+            {% if patient['status'] == 'Waiting' %}
+                <a href="/complete_patient/{{ patient['id'] }}">
+                    Mark Completed
+                </a>
+            {% else %}
+                Done
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}
